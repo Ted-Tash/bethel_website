@@ -53,7 +53,7 @@ class GoogleCalendarService
       if event_time.date_time
         event_time.date_time
       elsif event_time.date
-        Date.parse(event_time.date).beginning_of_day
+        event_time.date.to_date.in_time_zone("UTC")
       end
     end
   end

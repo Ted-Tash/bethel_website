@@ -1,5 +1,5 @@
 %tr.cursor-pointer.hover:bg-base-200{ id: dom_id(extraction), onclick: "Turbo.visit('#{admin_audio_extraction_path(extraction)}')" }
-  %td.break-all{ data: { label: 'URL' } }
+  %td.admin-table-long-value{ class: '@max-3xl:break-all', data: { label: 'URL' } }
     = link_to extraction.youtube_url, extraction.youtube_url, target: '_blank', class: 'link link-primary', onclick: 'event.stopPropagation()'
   %td{ data: { label: 'Time range' } }
     - if extraction.start_time.present? || extraction.end_time.present?
@@ -16,7 +16,7 @@
       %span.badge.badge-success Completed
     - when 'failed'
       %span.badge.badge-error Failed
-  %td{ data: { label: 'File' } }
+  %td.admin-table-long-value{ data: { label: 'File' } }
     - if extraction.completed? && extraction.audio_file.attached?
       .flex.flex-wrap.items-center.gap-2{ onclick: 'event.stopPropagation()' }
         %span.text-sm= extraction.display_name

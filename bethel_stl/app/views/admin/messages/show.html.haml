@@ -71,16 +71,16 @@
         %thead
           %tr
             %th{ scope: 'col' } Member
-            %th{ scope: 'col' } Destination
+            %th{ scope: 'col', class: '@3xl:min-w-40 @4xl:min-w-48' } Destination
             %th{ scope: 'col' } Status
-            %th{ scope: 'col' } Error
-            %th{ scope: 'col' } Provider ID
+            %th{ scope: 'col', class: '@3xl:min-w-42 @4xl:min-w-48' } Error
+            %th{ scope: 'col', class: '@3xl:min-w-28' } Provider ID
             %th{ scope: 'col' } Accepted At
         %tbody
           - @deliveries.each do |delivery|
             %tr
               %td{ data: { label: 'Member' } }= delivery.member&.full_name || "Deleted member"
-              %td.break-all{ data: { label: 'Destination' } }= delivery.phone_or_email
+              %td.admin-table-long-value{ class: '@max-3xl:break-all @3xl:max-w-60', data: { label: 'Destination' } }= delivery.phone_or_email
               %td{ data: { label: 'Status' } }
                 - case delivery.status
                 - when "pending"
@@ -93,13 +93,13 @@
                   .badge.badge-neutral.badge-sm Skipped
                 - when "failed"
                   .badge.badge-error.badge-sm Failed
-              %td{ data: { label: 'Error' } }
+              %td.admin-table-long-value{ data: { label: 'Error' } }
                 - if delivery.error_message.present?
                   %span.text-error.text-sm= delivery.error_message
                 - else
                   %span.opacity-30 —
-              %td.break-all{ data: { label: 'Provider ID' } }= delivery.provider_id || "—"
-              %td{ data: { label: 'Accepted at' } }= delivery.delivered_at&.strftime("%b %-d %-I:%M %p") || "—"
+              %td.admin-table-long-value{ class: '@max-3xl:break-all @3xl:max-w-44', data: { label: 'Provider ID' } }= delivery.provider_id || "—"
+              %td{ class: '@3xl:whitespace-nowrap', data: { label: 'Accepted at' } }= delivery.delivered_at&.strftime("%b %-d %-I:%M %p") || "—"
     - else
       .text-center.py-8
         %p.opacity-60

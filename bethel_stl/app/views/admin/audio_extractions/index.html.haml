@@ -7,10 +7,10 @@
     = render layout: 'admin/shared/responsive_table', locals: { label: 'Audio extractions' } do
       %thead
         %tr
-          %th{ scope: 'col' } URL
+          %th{ scope: 'col', class: '@3xl:w-1/4 @3xl:min-w-40' } URL
           %th{ scope: 'col' } Time Range
           %th{ scope: 'col' } Status
-          %th{ scope: 'col' } File
+          %th{ scope: 'col', class: '@3xl:min-w-32' } File
           %th{ scope: 'col' } Created
           %th{ scope: 'col' }
             %span.sr-only Actions

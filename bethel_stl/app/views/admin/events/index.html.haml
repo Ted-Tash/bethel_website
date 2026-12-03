@@ -21,7 +21,7 @@
             - @calendar_sources.each do |source|
               %tr
                 %td{ data: { label: 'Name' } }= source.name
-                %td.break-all{ data: { label: 'Calendar ID' } }
+                %td.admin-table-long-value{ class: '@max-3xl:break-all', data: { label: 'Calendar ID' } }
                   %code.text-sm= source.google_calendar_id
                 %td{ data: { label: 'Events' } }
                   .badge.badge-neutral= source.events.count
@@ -76,11 +76,11 @@
                   %p.text-sm.opacity-60{ class: 'line-clamp-3 @3xl:max-w-xs' }= event.description
               %td.whitespace-nowrap{ data: { label: 'Date & time' } }
                 - if event.all_day?
-                  = event.starts_at.strftime("%b %-d, %Y")
+                  = event.starts_on.strftime("%b %-d, %Y")
                   %span.badge.badge-outline.badge-sm.ml-1 All Day
                 - else
                   = event.starts_at.strftime("%b %-d, %Y %-I:%M %p")
-              %td{ data: { label: 'Location' } }= event.location.presence || "—"
+              %td.admin-table-long-value{ data: { label: 'Location' } }= event.location.presence || "—"
               %td{ data: { label: 'Source' } }= event.calendar_source.name
               %td
                 = button_to toggle_public_admin_event_path(event), method: :patch, class: "btn btn-sm min-h-11 #{event.public? ? 'btn-warning' : 'btn-success'}" do

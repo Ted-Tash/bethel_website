@@ -17,6 +17,65 @@
   }
 }
 
+/* Desktop tables fit columns to their headings, not just their row data. */
+@layer components {
+  @variant @3xl {
+    .admin-responsive-table {
+      & thead {
+        background-color: var(--color-base-200);
+      }
+
+      & th {
+        color: color-mix(in oklab, var(--color-base-content) 75%, transparent);
+        line-height: 1.3;
+        overflow-wrap: normal;
+      }
+
+      & :is(.badge, .btn) {
+        white-space: nowrap;
+      }
+
+      /* A long filename, URL, or error should wrap without hogging the table. */
+      & .admin-table-long-value {
+        max-width: 18rem;
+        overflow-wrap: anywhere;
+      }
+    }
+  }
+}
+
+/* Keep the registrations report's edge columns pinned when scrolling. */
+@variant @3xl {
+  .registration-report .table {
+    overflow-wrap: normal;
+
+    & :is(th, td) {
+      vertical-align: top;
+    }
+
+    & tr > :is(th, td):is(:first-child, :last-child) {
+      position: sticky;
+      z-index: 1;
+      background-color: var(--color-base-100);
+    }
+
+    & tr > :is(th, td):first-child {
+      inset-inline-start: 0;
+      border-inline-end: 1px solid var(--color-base-300);
+    }
+
+    & tr > :is(th, td):last-child {
+      inset-inline-end: 0;
+      border-inline-start: 1px solid var(--color-base-300);
+    }
+
+    & thead th:is(:first-child, :last-child),
+    & tbody tr:hover > td:is(:first-child, :last-child) {
+      background-color: var(--color-base-200);
+    }
+  }
+}
+
 @keyframes verb-ripple-in {
   0% {
     opacity: 0;

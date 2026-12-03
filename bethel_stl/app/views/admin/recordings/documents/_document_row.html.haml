@@ -1,5 +1,5 @@
 %tr.hover.cursor-pointer{ data: { controller: 'modal', action: 'click->modal#open', modal_target_param: 'edit_document_slideout', base_url: edit_admin_recording_document_path(recording, document, slideout: true) } }
-  %td.break-all{ data: { label: 'Name' } }
+  %td.admin-table-long-value{ class: '@max-3xl:break-all', data: { label: 'Name' } }
     .font-medium= document.name.presence || document.file.filename.to_s
     - if document.name.present?
       .text-xs.opacity-50= document.file.filename

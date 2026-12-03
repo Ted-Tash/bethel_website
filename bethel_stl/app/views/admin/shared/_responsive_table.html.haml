@@ -3,7 +3,8 @@
 -# Give each data cell a data-label matching its column heading.
 :ruby
   table_classes = [
-    "table w-full @max-3xl:block @3xl:table",
+    "admin-responsive-table table w-full @max-3xl:block @3xl:table",
+    "@3xl:@max-4xl:[&_th]:px-3 @3xl:@max-4xl:[&_td]:px-3",
     "[&_thead]:sr-only @3xl:[&_thead]:not-sr-only @3xl:[&_thead]:table-header-group",
     "[&_tbody]:block @3xl:[&_tbody]:table-row-group",
     "[&_tbody>tr]:grid [&_tbody>tr]:grid-cols-1 [&_tbody>tr]:gap-3 [&_tbody>tr]:p-4 @sm:[&_tbody>tr]:grid-cols-2 @3xl:[&_tbody>tr]:table-row @3xl:[&_tbody>tr]:p-0",
@@ -12,8 +13,17 @@
     "@max-3xl:[&_td]:[overflow-wrap:anywhere] @max-3xl:[&_td:first-child]:col-span-full @max-3xl:[&_td:last-child]:col-span-full",
     "@max-3xl:[&_td[data-label]]:before:mb-1 @max-3xl:[&_td[data-label]]:before:block @max-3xl:[&_td[data-label]]:before:text-xs @max-3xl:[&_td[data-label]]:before:font-medium @max-3xl:[&_td[data-label]]:before:text-base-content/60 @max-3xl:[&_td[data-label]]:before:content-[attr(data-label)]"
   ].join(" ")
+  scroll_hint = local_assigns[:scroll_hint]
+  scroll_attributes = if scroll_hint
+    { tabindex: 0, role: "region", aria: { label: "#{label} scroll area" },
+      class: "focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary" }
+  else
+    {}
+  end
 
 .@container.min-w-0.max-w-full
-  .overflow-x-auto
+  - if scroll_hint
+    %p.hidden.border-b.border-base-300.px-4.py-2.text-xs{ class: "@3xl:block text-base-content/70" }= scroll_hint
+  .overflow-x-auto{ scroll_attributes }
     %table{ class: table_classes, role: "table", aria: { label: label } }
       = yield

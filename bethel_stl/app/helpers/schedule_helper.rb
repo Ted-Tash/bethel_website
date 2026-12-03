@@ -1,25 +1,25 @@
 module ScheduleHelper
   # Memorial Day = last Monday of May
-  def memorial_day(year = Date.today.year)
+  def memorial_day(year = Date.current.year)
     d = Date.new(year, 5, 31)
     d -= 1 until d.monday?
     d
   end
 
   # Labor Day = first Monday of September
-  def labor_day(year = Date.today.year)
+  def labor_day(year = Date.current.year)
     d = Date.new(year, 9, 1)
     d += 1 until d.monday?
     d
   end
 
   # Summer schedule: Memorial Day (inclusive) through the day before Labor Day
-  def summer_schedule?(date = Date.today)
+  def summer_schedule?(date = Date.current)
     date >= memorial_day(date.year) && date < labor_day(date.year)
   end
 
   # 4th Saturday of September (anchor for Pinecrest weekend)
-  def pinecrest_saturday(year = Date.today.year)
+  def pinecrest_saturday(year = Date.current.year)
     d = Date.new(year, 9, 1)
     d += 1 until d.saturday?
     d + 21 # 1st Saturday + 3 weeks = 4th Saturday
@@ -27,7 +27,7 @@ module ScheduleHelper
 
   # Returns a banner message string or nil based on the date.
   # Checks Memorial Day weekend, Pinecrest weekend, and Christmas/New Year's.
-  def banner_message(date = Date.today)
+  def banner_message(date = Date.current)
     memorial_day_banner(date) || pinecrest_banner(date) || holiday_banner(date)
   end
 

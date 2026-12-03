@@ -3,11 +3,12 @@ class ConferenceRegistrationMailer < ApplicationMailer
     EmailConfiguration.validate!
     @conference = registration.conference
     registration.answers.load
+    submitted_at = registration.created_at.in_time_zone(Rails.configuration.time_zone)
     @details = [
       [ "Name", registration.full_name ],
       [ "Email", registration.email ],
       [ "Phone", registration.phone ],
-      [ "Submitted", registration.created_at.to_fs(:long) ]
+      [ "Submitted", submitted_at.strftime("%B %-d, %Y at %-I:%M %p") ]
     ]
     @conference.questions.each do |question|
       @details << [ question.label, registration.answer_for(question)&.display_value.presence || "—" ]

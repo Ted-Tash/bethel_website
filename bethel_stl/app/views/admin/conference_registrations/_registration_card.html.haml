@@ -1,0 +1,25 @@
+%details.collapse.collapse-arrow.rounded-none
+  %summary.collapse-title.min-h-11{ class: "py-2.5 [overflow-wrap:anywhere] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary" }
+    %span.block.font-semibold= registration.full_name
+    %span.block.text-sm{ class: "text-base-content/70" }= registration.phone
+
+  .collapse-content{ class: "[overflow-wrap:anywhere]" }
+    %dl.space-y-3.border-t.border-base-300.pt-3.text-sm
+      %div
+        %dt{ class: "text-base-content/70" } Status
+        %dd
+          %span.badge.badge-sm.badge-soft{ class: registration.cancelled? ? "badge-warning" : "badge-success" }
+            = registration.cancelled? ? "Cancelled" : "Active"
+      %div
+        %dt{ class: "text-base-content/70" } Email
+        %dd= mail_to registration.email, registration.email, class: "link link-hover"
+      %div
+        %dt{ class: "text-base-content/70" } Submitted
+        %dd= registration.created_at.to_fs(:long)
+      - questions.each do |question|
+        %div
+          %dt{ class: "text-base-content/70" }= question.label
+          %dd.whitespace-pre-wrap= registration.answer_for(question)&.display_value.presence || "—"
+    .mt-4.flex.flex-wrap.items-center.gap-2
+      %button.btn.btn-outline.btn-sm.min-h-11{ type: "button", data: { controller: "modal", action: "click->modal#open", modal_target_param: "view_registration_slideout", base_url: admin_conference_registration_path(conference, registration, slideout: true) } } View details
+      %button.btn.btn-ghost.btn-sm.min-h-11{ type: "button", data: { controller: "modal", action: "click->modal#open", modal_target_param: "edit_registration_slideout", base_url: edit_admin_conference_registration_path(conference, registration, slideout: true) } } Edit

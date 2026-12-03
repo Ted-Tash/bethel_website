@@ -1,19 +1,25 @@
 - if registrations.any?
-  .card.bg-base-100.shadow-sm.overflow-hidden
-    = render layout: 'admin/shared/responsive_table', locals: { label: 'Conference registrations' } do
-      %thead.bg-base-200
-        %tr
-          %th{ scope: "col" } Name
-          %th{ scope: "col" } Status
-          %th{ scope: "col" } Contact
-          %th{ scope: "col" } Submitted
-          - questions.each do |question|
-            %th{ scope: "col", class: "min-w-40 max-w-56 whitespace-normal" }= question.label
-          %th{ scope: "col" }
-            %span.sr-only Actions
-      %tbody
-        - registrations.each do |registration|
-          = render "admin/conference_registrations/registration_row", conference: conference, registration: registration, questions: questions
+  .registration-report.card.bg-base-100.shadow-sm.overflow-hidden{ class: "@container" }
+    .divide-y.divide-base-300{ class: "@3xl:hidden" }
+      - registrations.each do |registration|
+        = render "admin/conference_registrations/registration_card", conference: conference, registration: registration, questions: questions
+
+    .hidden{ class: "@3xl:block" }
+      - scroll_hint = "Scroll horizontally to see any answers that don’t fit." if questions.any?
+      = render layout: 'admin/shared/responsive_table', locals: { label: 'Conference registrations', scroll_hint: scroll_hint } do
+        %thead.bg-base-200
+          %tr
+            %th{ scope: "col", class: "@3xl:min-w-36 @4xl:min-w-40" } Name
+            %th{ scope: "col", class: "@3xl:min-w-28" } Status
+            %th{ scope: "col", class: "@3xl:min-w-52 @4xl:min-w-60" } Contact
+            %th{ scope: "col", class: "@3xl:min-w-32" } Submitted
+            - questions.each do |question|
+              %th{ scope: "col", class: "min-w-40 max-w-56 whitespace-normal [overflow-wrap:anywhere]" }= question.label
+            %th.text-right{ scope: "col" }
+              %span{ class: "sr-only @3xl:not-sr-only" } Actions
+        %tbody
+          - registrations.each do |registration|
+            = render "admin/conference_registrations/registration_row", conference: conference, registration: registration, questions: questions
 - else
   .card.bg-base-100.shadow-sm
     .card-body.items-center.text-center.py-12
