@@ -15,30 +15,23 @@ class SendMessageJob < ApplicationJob
     return unless claimed == 1
     message.reload
 
-    group = message.contact_group
-    unless group
-      message.update!(status: :failed, error_message: "A recipient group is required; no messages were sent")
-      return
-    end
-
-    members = group.members
-    recipients = message.email? ? members.with_email : members.with_phone
-    seen = Set.new
-
-    recipients.find_each do |member|
-      destination = message.email? ? member.normalized_email : member.normalized_phone
-      next if message.email? && !seen.add?(destination)
-
-      delivery = message.message_deliveries.create!(member: member, phone_or_email: destination)
-      if message.email?
-        result = ResendEmailService.send_email(delivery: delivery)
-        status, error, provider_id = result.status, result.error, result.provider_id
-      else
-        result = TwilioSmsService.send_sms(to: destination, body: message.body)
-        status, error, provider_id = result.success? ? :sent : :failed, result.error, result.sid
+    if message.conference_message?
+      unless message.conference && message.email?
+        message.update!(status: :failed, error_message: "Conference email requires an existing conference; no messages were sent")
+        return
       end
-      delivery.update!(status: status, error_message: error, provider_id: provider_id,
-        delivered_at: status == :sent ? Time.current : nil)
+
+      ConferenceEmailAudience.new(message.conference).each_recipient do |registration, email|
+        deliver_to(message, email, recipient_name: registration.full_name)
+      end
+    else
+      group = message.contact_group
+      unless group
+        message.update!(status: :failed, error_message: "A recipient group is required; no messages were sent")
+        return
+      end
+
+      deliver_to_group(message, group)
     end
 
     counts = message.message_deliveries.group(:status).count
@@ -56,5 +49,32 @@ class SendMessageJob < ApplicationJob
         error_message: "Sending interrupted (#{e.class.name}); reconcile pending deliveries with provider before resending")
     end
     raise
+  end
+
+  private
+
+  def deliver_to_group(message, group)
+    recipients = message.email? ? group.members.with_email : group.members.with_phone
+    seen = Set.new
+
+    recipients.find_each do |member|
+      destination = message.email? ? member.normalized_email : member.normalized_phone
+      next if message.email? && !seen.add?(destination)
+
+      deliver_to(message, destination, member: member)
+    end
+  end
+
+  def deliver_to(message, destination, **recipient)
+    delivery = message.message_deliveries.create!(phone_or_email: destination, **recipient)
+    if message.email?
+      result = ResendEmailService.send_email(delivery: delivery)
+      status, error, provider_id = result.status, result.error, result.provider_id
+    else
+      result = TwilioSmsService.send_sms(to: destination, body: message.body)
+      status, error, provider_id = result.success? ? :sent : :failed, result.error, result.sid
+    end
+    delivery.update!(status: status, error_message: error, provider_id: provider_id,
+      delivered_at: status == :sent ? Time.current : nil)
   end
 end

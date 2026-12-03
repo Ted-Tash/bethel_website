@@ -1,7 +1,7 @@
 # Admin roles
 
 - **Super admin** (`super_admin`): access to all admin features, including the jobs dashboard.
-- **Conference manager** (`conference_manager`): access to every conference, registration question, and registration (including exports, cancellation, and reactivation). Can also edit their own sign-in email/password. Other admin features are forbidden on the server and hidden in navigation.
+- **Conference manager** (`conference_manager`): access to every conference, registration question, and registration (including exports, cancellation, and reactivation). Can also edit their own sign-in email/password. Bulk messaging, including **Email Registrants**, is super-admin-only. Other admin features are forbidden on the server and hidden in navigation.
 
 ## Console-only management
 

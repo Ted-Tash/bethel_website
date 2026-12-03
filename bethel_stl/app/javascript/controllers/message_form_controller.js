@@ -2,6 +2,7 @@ import { Controller } from "@hotwired/stimulus"
 
 export default class extends Controller {
   static targets = ["scheduledAt", "sendNowBtn", "scheduleBtn", "channel", "subjectContainer", "subject", "smsHint"]
+  static values = { noRecipients: Boolean }
 
   connect() {
     this.toggle()
@@ -9,7 +10,7 @@ export default class extends Controller {
   }
 
   channelChanged() {
-    const email = this.channelTarget.value === "email"
+    const email = !this.hasChannelTarget || this.channelTarget.value === "email"
     this.subjectContainerTarget.hidden = !email
     this.subjectTarget.required = email
     this.smsHintTarget.hidden = email
@@ -18,10 +19,13 @@ export default class extends Controller {
   toggle() {
     const hasDate = this.scheduledAtTarget.value !== ""
 
-    this.sendNowBtnTarget.disabled = hasDate
-    this.sendNowBtnTarget.classList.toggle("opacity-50", hasDate)
+    const disableSendNow = hasDate || this.noRecipientsValue
+    const disableSchedule = !hasDate || this.noRecipientsValue
 
-    this.scheduleBtnTarget.disabled = !hasDate
-    this.scheduleBtnTarget.classList.toggle("opacity-50", !hasDate)
+    this.sendNowBtnTarget.disabled = disableSendNow
+    this.sendNowBtnTarget.classList.toggle("opacity-50", disableSendNow)
+
+    this.scheduleBtnTarget.disabled = disableSchedule
+    this.scheduleBtnTarget.classList.toggle("opacity-50", disableSchedule)
   }
 }

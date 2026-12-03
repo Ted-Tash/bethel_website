@@ -70,7 +70,7 @@
       = render layout: 'admin/shared/responsive_table', locals: { label: 'Message delivery log' } do
         %thead
           %tr
-            %th{ scope: 'col' } Member
+            %th{ scope: 'col' }= @message.conference_message? ? "Registrant" : "Member"
             %th{ scope: 'col', class: '@3xl:min-w-40 @4xl:min-w-48' } Destination
             %th{ scope: 'col' } Status
             %th{ scope: 'col', class: '@3xl:min-w-42 @4xl:min-w-48' } Error
@@ -79,7 +79,10 @@
         %tbody
           - @deliveries.each do |delivery|
             %tr
-              %td{ data: { label: 'Member' } }= delivery.member&.full_name || "Deleted member"
+              - if @message.conference_message?
+                %td{ data: { label: 'Registrant' } }= delivery.recipient_name
+              - else
+                %td{ data: { label: 'Member' } }= delivery.member&.full_name || "Deleted member"
               %td.admin-table-long-value{ class: '@max-3xl:break-all @3xl:max-w-60', data: { label: 'Destination' } }= delivery.phone_or_email
               %td{ data: { label: 'Status' } }
                 - case delivery.status

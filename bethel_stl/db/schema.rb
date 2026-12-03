@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_08_22_000000) do
+ActiveRecord::Schema[8.1].define(version: 2026_08_23_000000) do
   create_table "active_storage_attachments", force: :cascade do |t|
     t.bigint "blob_id", null: false
     t.datetime "created_at", null: false
@@ -196,6 +196,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_08_22_000000) do
     t.integer "message_id", null: false
     t.string "phone_or_email"
     t.string "provider_id"
+    t.string "recipient_name"
     t.string "status", default: "pending", null: false
     t.datetime "updated_at", null: false
     t.index ["member_id"], name: "index_message_deliveries_on_member_id"
@@ -206,6 +207,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_08_22_000000) do
     t.text "body", null: false
     t.integer "captured_count", default: 0, null: false
     t.string "channel", default: "sms", null: false
+    t.integer "conference_id"
+    t.string "conference_name"
     t.integer "contact_group_id"
     t.datetime "created_at", null: false
     t.text "error_message"
@@ -217,6 +220,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_08_22_000000) do
     t.string "status", default: "scheduled", null: false
     t.string "subject"
     t.datetime "updated_at", null: false
+    t.index ["conference_id"], name: "index_messages_on_conference_id"
     t.index ["contact_group_id"], name: "index_messages_on_contact_group_id"
   end
 
@@ -256,5 +260,6 @@ ActiveRecord::Schema[8.1].define(version: 2026_08_22_000000) do
   add_foreign_key "members", "households"
   add_foreign_key "message_deliveries", "members"
   add_foreign_key "message_deliveries", "messages"
+  add_foreign_key "messages", "conferences", on_delete: :nullify
   add_foreign_key "messages", "contact_groups"
 end

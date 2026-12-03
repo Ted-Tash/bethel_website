@@ -5,7 +5,19 @@
   %div
     %h1.text-2xl.font-bold.sm:text-3xl Registrations
     %p.text-sm.opacity-60.mt-1= @conference.name
-  = link_to "Download CSV", admin_conference_registrations_path(@conference, csv_params), class: "btn btn-outline btn-sm min-h-11 shrink-0"
+  .flex.flex-col.gap-2.sm:flex-row
+    - if current_user.super_admin?
+      %button.btn.btn-primary.btn-sm.min-h-11{ type: "button", aria: { haspopup: "dialog" }, data: { controller: "modal", action: "click->modal#open", modal_target_param: "email_registrants_confirmation" } }
+        Email Registrants
+      %dialog#email_registrants_confirmation.modal{ aria: { labelledby: "email_registrants_confirmation_title", describedby: "email_registrants_confirmation_description" }, data: { controller: "modal" } }
+        .modal-box
+          %h2#email_registrants_confirmation_title.text-lg.font-bold Are you sure?
+          %p#email_registrants_confirmation_description.mt-2= "This opens the email composer for #{@conference.name}. No email will be sent yet."
+          .modal-action
+            %form{ method: "dialog" }
+              %button.btn.btn-ghost{ type: "submit", autofocus: true } Cancel
+            = link_to "Continue", new_admin_message_path(conference: @conference.slug), class: "btn btn-primary", data: { action: "click->modal#close" }
+    = link_to "Download CSV", admin_conference_registrations_path(@conference, csv_params), class: "btn btn-outline btn-sm min-h-11"
 
 .card.bg-base-100.shadow-sm.mb-6
   %div{ class: "p-4 sm:p-5" }
